@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>신봉근 세무사 | 강의·개별상담 신청</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2744;--gold:#c8a84b;--gold-light:#e8d08a;--cream:#faf8f3;--gray:#6b7280;--light:#f3f0e8;--red:#e53e3e;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--cream);color:var(--navy);}
+
+/* HERO */
+.hero{background:var(--navy);min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;border-radius:50%;border:1px solid rgba(200,168,75,0.15);}
+.hero::after{content:'';position:absolute;bottom:-120px;left:-60px;width:500px;height:500px;border-radius:50%;border:1px solid rgba(200,168,75,0.08);}
+.hero-badge{display:inline-block;background:rgba(200,168,75,0.15);border:1px solid rgba(200,168,75,0.4);color:var(--gold-light);font-size:12px;letter-spacing:0.15em;padding:6px 18px;border-radius:99px;margin-bottom:28px;animation:fadeUp 0.6s ease both;}
+.hero-title{font-family:'Noto Serif KR',serif;font-size:clamp(28px,5vw,52px);font-weight:900;color:#fff;line-height:1.25;margin-bottom:20px;animation:fadeUp 0.6s 0.1s ease both;}
+.hero-title span{color:var(--gold);}
+.hero-sub{font-size:clamp(14px,2vw,17px);color:rgba(255,255,255,0.65);line-height:1.8;max-width:520px;margin-bottom:40px;animation:fadeUp 0.6s 0.2s ease both;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:fadeUp 0.6s 0.3s ease both;}
+.hero-cta{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:15px;padding:16px 32px;border-radius:4px;text-decoration:none;letter-spacing:0.03em;transition:background 0.2s;}
+.hero-cta:hover{background:var(--gold-light);}
+.hero-cta.outline{background:transparent;color:var(--gold);border:1.5px solid var(--gold);}
+.hero-cta.outline:hover{background:rgba(200,168,75,0.1);}
+.hero-seats{margin-top:20px;font-size:13px;color:rgba(255,255,255,0.5);animation:fadeUp 0.6s 0.4s ease both;}
+.hero-seats strong{color:#ff7b7b;}
+
+/* SECTION BASE */
+section{padding:72px 24px;}
+.container{max-width:800px;margin:0 auto;}
+.section-label{font-size:11px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;font-weight:500;}
+.section-title{font-family:'Noto Serif KR',serif;font-size:clamp(22px,4vw,34px);font-weight:700;line-height:1.35;margin-bottom:40px;color:var(--navy);}
+
+/* WHY */
+.why{background:var(--light);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:560px){.why-grid{grid-template-columns:1fr;}}
+.why-card{background:#fff;border:1px solid rgba(15,39,68,0.08);border-radius:8px;padding:24px 22px;}
+.why-icon{font-size:22px;margin-bottom:10px;}
+.why-card h3{font-size:14px;font-weight:700;margin-bottom:6px;}
+.why-card p{font-size:13px;color:var(--gray);line-height:1.7;}
+
+/* COURSE */
+.course{background:var(--navy);}
+.course .section-title{color:#fff;}
+.course-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:560px){.course-grid{grid-template-columns:1fr;}}
+.course-card{border:1px solid rgba(200,168,75,0.3);border-radius:8px;padding:28px 24px;position:relative;overflow:hidden;}
+.course-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);}
+.course-num{font-size:11px;letter-spacing:0.15em;color:var(--gold);margin-bottom:10px;}
+.course-card h3{font-family:'Noto Serif KR',serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:14px;}
+.course-list{list-style:none;}
+.course-list li{font-size:13px;color:rgba(255,255,255,0.65);padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;gap:8px;align-items:flex-start;}
+.course-list li::before{content:'—';color:var(--gold);flex-shrink:0;}
+.course-list li:last-child{border-bottom:none;}
+
+/* PRICING */
+.pricing{background:var(--cream);}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:640px){.price-grid{grid-template-columns:1fr;}}
+.price-card{background:#fff;border:1.5px solid rgba(15,39,68,0.1);border-radius:12px;padding:28px 22px;text-align:center;position:relative;transition:box-shadow 0.2s;}
+.price-card:hover{box-shadow:0 8px 32px rgba(15,39,68,0.1);}
+.price-card.featured{border-color:var(--gold);border-width:2px;}
+.price-badge{display:inline-block;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;padding:3px 12px;border-radius:99px;margin-bottom:14px;}
+.price-type{font-size:13px;color:var(--gray);margin-bottom:6px;font-weight:500;}
+.price-name{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:700;margin-bottom:16px;color:var(--navy);}
+.price-amount{font-size:32px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.price-amount span{font-size:15px;font-weight:400;color:var(--gray);}
+.price-sub{font-size:12px;color:var(--gray);margin-bottom:20px;line-height:1.6;}
+.price-btn{display:block;width:100%;background:var(--navy);color:#fff;border:none;border-radius:6px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:background 0.2s;text-decoration:none;}
+.price-btn:hover{background:#1a3a5c;}
+.price-card.featured .price-btn{background:var(--gold);color:var(--navy);}
+.price-card.featured .price-btn:hover{background:var(--gold-light);}
+
+/* INFO */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;}
+@media(max-width:560px){.info-grid{grid-template-columns:1fr;}}
+.info-card{background:var(--light);border-radius:8px;padding:20px;text-align:center;}
+.info-card .ilabel{font-size:11px;color:var(--gray);margin-bottom:6px;letter-spacing:0.05em;}
+.info-card .ival{font-size:18px;font-weight:700;color:var(--navy);}
+.info-card .isub{font-size:12px;color:var(--gray);margin-top:3px;}
+
+/* PROFILE */
+.profile-box{display:flex;gap:28px;align-items:flex-start;background:var(--light);border-radius:12px;padding:32px 28px;}
+@media(max-width:560px){.profile-box{flex-direction:column;align-items:center;text-align:center;}}
+.profile-avatar{width:80px;height:80px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-size:24px;font-weight:900;color:var(--gold);flex-shrink:0;}
+.profile-info h3{font-size:20px;font-weight:700;margin-bottom:4px;}
+.profile-info .ptitle{font-size:13px;color:var(--gold);margin-bottom:10px;font-weight:500;}
+.profile-info p{font-size:13px;color:var(--gray);line-height:1.8;}
+
+/* MODAL OVERLAY */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1000;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.active{display:flex;}
+.modal{background:#0f2744;border:1px solid rgba(200,168,75,0.3);border-radius:16px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;padding:40px 36px;position:relative;}
+@media(max-width:560px){.modal{padding:28px 20px;}}
+.modal-close{position:absolute;top:16px;right:18px;background:none;border:none;color:rgba(255,255,255,0.5);font-size:22px;cursor:pointer;line-height:1;}
+.modal-close:hover{color:#fff;}
+.modal-title{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:6px;}
+.modal-subtitle{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:28px;}
+.modal-price-tag{display:inline-block;background:rgba(200,168,75,0.15);border:1px solid rgba(200,168,75,0.4);color:var(--gold-light);font-size:13px;font-weight:700;padding:6px 16px;border-radius:99px;margin-bottom:28px;}
+
+/* FORM */
+.form-group{margin-bottom:18px;}
+.form-group label{display:block;font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:7px;}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:6px;padding:12px 14px;font-size:14px;color:#fff;font-family:'Noto Sans KR',sans-serif;outline:none;transition:border 0.2s;}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.3);}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);}
+.form-group select option{background:var(--navy);color:#fff;}
+.form-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:500px){.form-grid2{grid-template-columns:1fr;}}
+.radio-group{display:flex;flex-direction:column;gap:10px;}
+.radio-item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:12px 14px;cursor:pointer;transition:border 0.2s,background 0.2s;}
+.radio-item:has(input:checked){border-color:var(--gold);background:rgba(200,168,75,0.1);}
+.radio-item input[type=radio]{accent-color:var(--gold);width:16px;height:16px;}
+.radio-item span{font-size:13px;color:rgba(255,255,255,0.85);}
+.section-divider{font-size:11px;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin:24px 0 16px;padding-bottom:8px;border-bottom:1px solid rgba(200,168,75,0.2);}
+.submit-btn{width:100%;background:var(--gold);color:var(--navy);border:none;border-radius:6px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;transition:background 0.2s,transform 0.1s;font-family:'Noto Sans KR',sans-serif;letter-spacing:0.03em;}
+.submit-btn:hover{background:var(--gold-light);}
+.submit-btn:active{transform:scale(0.99);}
+.form-note{font-size:12px;color:rgba(255,255,255,0.35);text-align:center;margin-top:14px;line-height:1.7;}
+
+/* SUCCESS SCREEN */
+.success-screen{display:none;text-align:center;padding:20px 0;}
+.success-screen .check{font-size:52px;margin-bottom:16px;}
+.success-screen h2{font-family:'Noto Serif KR',serif;font-size:24px;color:#fff;margin-bottom:10px;}
+.success-screen p{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.8;max-width:400px;margin:0 auto;}
+.account-box{background:rgba(200,168,75,0.08);border:1px solid rgba(200,168,75,0.3);border-radius:10px;padding:22px 26px;margin:22px auto;max-width:340px;text-align:left;}
+.account-box .alabel{font-size:11px;color:var(--gold);letter-spacing:0.1em;margin-bottom:10px;}
+.account-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.account-row:last-child{margin-bottom:0;}
+.account-key{font-size:12px;color:rgba(255,255,255,0.5);}
+.account-val{font-size:14px;font-weight:700;color:#fff;}
+.copy-btn{background:rgba(200,168,75,0.2);border:none;color:var(--gold-light);font-size:11px;padding:3px 10px;border-radius:99px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;margin-left:8px;}
+.copy-btn:hover{background:rgba(200,168,75,0.35);}
+
+/* FOOTER */
+footer{background:#08192e;padding:32px 24px;text-align:center;}
+footer p{font-size:12px;color:rgba(255,255,255,0.3);line-height:1.8;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">오프라인 소규모 강의 · 선착순 20명 한정</div>
+  <h1 class="hero-title">사업 키울수록<br>세금도 <span>전략</span>이 필요합니다</h1>
+  <p class="hero-sub">사업자 성장 단계별 세금 로드맵부터<br>사전 상속·증여 플랜까지,<br>세무사가 직접 알려드리는 실전 강의입니다.</p>
+  <div class="hero-btns">
+    <a href="#pricing" class="hero-cta">강의 신청하기 →</a>
+    <a href="#pricing" class="hero-cta outline">개별 상담 신청 →</a>
+  </div>
+  <p class="hero-seats">현재 <strong>마감 임박</strong> · 입금 순서로 확정됩니다</p>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="container">
+    <p class="section-label">왜 이 강의인가</p>
+    <h2 class="section-title">이런 고민, 해보신 적 있으신가요?</h2>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">📈</div><h3>매출은 오르는데 남는 게 없다</h3><p>세금 구조를 모르면 열심히 번 돈을 고스란히 세금으로 냅니다. 절세는 합법적인 권리입니다.</p></div>
+      <div class="why-card"><div class="why-icon">🏢</div><h3>개인사업자 vs 법인, 언제 바꿔야 하나</h3><p>전환 타이밍을 놓치면 수천만 원 차이가 납니다. 내 상황에 맞는 시점을 알아야 합니다.</p></div>
+      <div class="why-card"><div class="why-icon">🏠</div><h3>상속·증여, 나중에 해도 되나요?</h3><p>상속세는 갑자기 찾아옵니다. 미리 설계하지 않으면 사업 30년이 한순간에 흔들릴 수 있습니다.</p></div>
+      <div class="why-card"><div class="why-icon">📋</div><h3>세무사 상담, 어디서 받아야 할지 모른다</h3><p>일반 상담은 너무 두루뭉술합니다. 내 업종·규모에 맞는 구체적인 전략이 필요합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSE -->
+<section class="course">
+  <div class="container">
+    <p class="section-label">강의 구성</p>
+    <h2 class="section-title">두 가지 주제, 원하는 강의를 선택하세요</h2>
+    <div class="course-grid">
+      <div class="course-card">
+        <p class="course-num">COURSE A</p>
+        <h3>사업자 성장을 위한<br>세금 로드맵</h3>
+        <ul class="course-list">
+          <li>개인사업자 → 법인 전환 최적 타이밍</li>
+          <li>매출 규모별 절세 구조 설계</li>
+          <li>대표자 급여·4대보험 전략</li>
+          <li>세무조사 대비 및 리스크 관리</li>
+          <li>업종별 경비 처리 완전 정복</li>
+        </ul>
+      </div>
+      <div class="course-card">
+        <p class="course-num">COURSE B</p>
+        <h3>사전 상속·증여<br>절세 플랜</h3>
+        <ul class="course-list">
+          <li>상속세 구조 이해와 절세 전략</li>
+          <li>가업승계 요건 및 방법론</li>
+          <li>증여 시기·순서 설계</li>
+          <li>부동산·주식 사전 이전 전략</li>
+          <li>배우자·자녀 증여 공제 활용법</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <p class="section-label">신청 안내</p>
+    <h2 class="section-title">강의 또는 개별 상담을<br>선택하세요</h2>
+    <div class="price-grid">
+
+      <!-- 강의 -->
+      <div class="price-card featured">
+        <div class="price-badge">소규모 강의</div>
+        <p class="price-type">오프라인 대면</p>
+        <p class="price-name">사업자 세금 전략 강의<br>(A 또는 B 선택)</p>
+        <div class="price-amount">33,000<span>원</span></div>
+        <p class="price-sub">선착순 20명 마감<br>강의 A / B / A+B 선택 가능</p>
+        <button class="price-btn" onclick="openModal('lecture')">강의 신청하기</button>
+      </div>
+
+      <!-- 개별상담 서울 -->
+      <div class="price-card">
+        <p class="price-type">개별 상담 — 서울</p>
+        <p class="price-name">1:1 세무 개별상담<br>(사업자 성장 전략)</p>
+        <div class="price-amount">110,000<span>원</span></div>
+        <p class="price-sub">서울 방문 상담<br>사업자 맞춤 절세 전략 설계</p>
+        <button class="price-btn" onclick="openModal('consult-biz-seoul')">상담 신청하기</button>
+      </div>
+
+      <!-- 개별상담 경기 -->
+      <div class="price-card">
+        <p class="price-type">개별 상담 — 경기</p>
+        <p class="price-name">1:1 세무 개별상담<br>(사전 상속·증여 플랜)</p>
+        <div class="price-amount">143,000<span>원</span></div>
+        <p class="price-sub">경기 방문 상담<br>상속·증여 사전 플랜 설계</p>
+        <button class="price-btn" onclick="openModal('consult-inherit-gyeonggi')">상담 신청하기</button>
+      </div>
+
+    </div>
+
+    <!-- 상담 유형 추가 안내 -->
+    <div style="margin-top:20px;background:var(--light);border-radius:10px;padding:20px 24px;font-size:13px;color:var(--gray);line-height:1.8;">
+      <strong style="color:var(--navy);">💡 상담 유형 안내</strong><br>
+      · 개별상담은 <strong>사업자 성장 전략</strong>(매출·순이익 기반 절세) 또는 <strong>사전 상속·증여 플랜</strong>(재산 현황 기반 설계) 중 선택 가능합니다.<br>
+      · 서울/경기 구분은 방문 지역 기준입니다. 자세한 문의는 010-3343-8364로 연락주세요.
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section>
+  <div class="container">
+    <p class="section-label">강사 안내</p>
+    <h2 class="section-title">수강 전 꼭 확인하세요</h2>
+    <div class="info-grid">
+      <div class="info-card"><p class="ilabel">강의 방식</p><p class="ival">오프라인 대면</p><p class="isub">서울 서초구 강의장</p></div>
+      <div class="info-card"><p class="ilabel">정원</p><p class="ival">회당 최대 20명</p><p class="isub">입금 순서로 마감</p></div>
+      <div class="info-card"><p class="ilabel">대상</p><p class="ival">사업자 전체</p><p class="isub">개인·법인 무관</p></div>
+    </div>
+    <div class="profile-box">
+      <div class="profile-avatar">신</div>
+      <div class="profile-info">
+        <h3>신봉근 세무사</h3>
+        <p class="ptitle">신봉근 세무회계 대표 · Tax Accountant</p>
+        <p>서울특별시 서초구 서초동 1348, 청헌빌딩 303호<br>📞 010-3343-8364 &nbsp;|&nbsp; ✉ taxshin77@naver.com<br><br>사업자 세금 구조 설계 및 절세 컨설팅 전문.<br>개인사업자부터 중견기업 법인까지 다양한 업종의<br>세무 전략을 직접 설계하고 자문해온 실전 세무사입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MODAL: 강의 신청 ===== -->
+<div class="modal-overlay" id="modal-lecture">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-lecture')">✕</button>
+    <div id="form-lecture">
+      <p class="modal-title">강의 수강 신청</p>
+      <p class="modal-subtitle">사업자 세금 전략 강의 · 오프라인 대면</p>
+      <span class="modal-price-tag">수강료 33,000원 · 선착순 20명</span>
+      <form onsubmit="submitForm(event,'modal-lecture','success-lecture','강의 (33,000원)')">
+        <div class="form-grid2">
+          <div class="form-group"><label>성함 *</label><input type="text" placeholder="홍길동" required></div>
+          <div class="form-group"><label>연락처 *</label><input type="tel" placeholder="010-0000-0000" required></div>
+        </div>
+        <div class="form-group">
+          <label>업종 *</label>
+          <select required>
+            <option value="" disabled selected>업종 선택</option>
+            <option>도소매업</option><option>음식·숙박업</option><option>서비스업</option>
+            <option>부동산업</option><option>제조업</option><option>IT·플랫폼</option>
+            <option>의료·약국</option><option>기타</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>수강 강의 선택 *</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="lc" value="A" required><span><strong>Course A</strong> — 사업자 성장을 위한 세금 로드맵</span></label>
+            <label class="radio-item"><input type="radio" name="lc" value="B"><span><strong>Course B</strong> — 사전 상속·증여 절세 플랜</span></label>
+            <label class="radio-item"><input type="radio" name="lc" value="AB"><span><strong>A + B 모두</strong> 수강</span></label>
+          </div>
+        </div>
+        <div class="form-group"><label>궁금하신 점 (선택)</label><textarea placeholder="강의에서 꼭 다뤄줬으면 하는 내용을 자유롭게 적어주세요." rows="3"></textarea></div>
+        <button type="submit" class="submit-btn">신청서 제출 → 계좌 확인</button>
+        <p class="form-note">제출 후 계좌 정보가 안내됩니다. 입금 순서로 수강이 확정됩니다.</p>
+      </form>
+    </div>
+    <div class="success-screen" id="success-lecture">
+      <div class="check">✅</div>
+      <h2>신청이 접수되었습니다!</h2>
+      <p>아래 계좌로 입금하시면 수강이 확정됩니다.<br>입금 후 문자로 입금자명을 보내주세요.</p>
+      <div class="account-box">
+        <p class="alabel">입금 계좌 안내</p>
+        <div class="account-row"><span class="account-key">은행</span><span class="account-val">우리은행</span></div>
+        <div class="account-row"><span class="account-key">계좌번호</span><span class="account-val">1005-004-832256 <button class="copy-btn" onclick="copyText('1005-004-832256')">복사</button></span></div>
+        <div class="account-row"><span class="account-key">예금주</span><span class="account-val">신봉근 (신봉근 세무회계)</span></div>
+        <div class="account-row"><span class="account-key">금액</span><span class="account-val" style="color:var(--gold-light);">33,000원</span></div>
+      </div>
+      <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:8px;">입금 후 010-3343-8364로 입금자명을 문자로 보내주시면<br>카카오톡으로 수강 확정 안내를 드립니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: 개별상담 사업자 (서울) ===== -->
+<div class="modal-overlay" id="modal-consult-biz-seoul">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-consult-biz-seoul')">✕</button>
+    <div id="form-consult-biz-seoul">
+      <p class="modal-title">개별 상담 신청</p>
+      <p class="modal-subtitle">사업자 성장 전략 · 서울 방문 상담</p>
+      <span class="modal-price-tag">상담료 110,000원 (서울)</span>
+      <form onsubmit="submitForm(event,'modal-consult-biz-seoul','success-consult-biz-seoul','개별상담 사업자 서울 (110,000원)')">
+        <div class="form-grid2">
+          <div class="form-group"><label>성함 *</label><input type="text" placeholder="홍길동" required></div>
+          <div class="form-group"><label>연락처 *</label><input type="tel" placeholder="010-0000-0000" required></div>
+        </div>
+        <div class="form-group">
+          <label>업종 *</label>
+          <select required>
+            <option value="" disabled selected>업종 선택</option>
+            <option>도소매업</option><option>음식·숙박업</option><option>서비스업</option>
+            <option>부동산업</option><option>제조업</option><option>IT·플랫폼</option>
+            <option>의료·약국</option><option>기타</option>
+          </select>
+        </div>
+        <p class="section-divider">사전 정보 입력 (상담 준비를 위해 대략적으로 기입해주세요)</p>
+        <div class="form-group"><label>연 매출액 (대략) *</label><input type="text" placeholder="예: 3억 ~ 5억" required></div>
+        <div class="form-group"><label>연 순이익 (대략) *</label><input type="text" placeholder="예: 5천만원 ~ 1억" required></div>
+        <div class="form-group"><label>궁금하신 점 / 상담 주제 *</label><textarea placeholder="예: 법인 전환 시기, 경비 처리 방법, 세무조사 대비 등 현재 가장 고민되는 내용을 적어주세요." rows="4" required></textarea></div>
+        <button type="submit" class="submit-btn">신청서 제출 → 계좌 확인</button>
+        <p class="form-note">제출 후 계좌 정보가 안내됩니다. 입금 후 일정을 조율해드립니다.</p>
+      </form>
+    </div>
+    <div class="success-screen" id="success-consult-biz-seoul">
+      <div class="check">✅</div>
+      <h2>상담 신청이 접수되었습니다!</h2>
+      <p>아래 계좌로 입금 후 문자로 입금자명을 보내주시면<br>상담 일정을 조율해 연락드립니다.</p>
+      <div class="account-box">
+        <p class="alabel">입금 계좌 안내</p>
+        <div class="account-row"><span class="account-key">은행</span><span class="account-val">우리은행</span></div>
+        <div class="account-row"><span class="account-key">계좌번호</span><span class="account-val">1005-004-832256 <button class="copy-btn" onclick="copyText('1005-004-832256')">복사</button></span></div>
+        <div class="account-row"><span class="account-key">예금주</span><span class="account-val">신봉근 (신봉근 세무회계)</span></div>
+        <div class="account-row"><span class="account-key">금액</span><span class="account-val" style="color:var(--gold-light);">110,000원</span></div>
+      </div>
+      <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:8px;">입금 후 010-3343-8364로 입금자명을 문자로 보내주시면<br>상담 일정 확정 후 안내드립니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: 개별상담 사전상속 (경기) ===== -->
+<div class="modal-overlay" id="modal-consult-inherit-gyeonggi">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-consult-inherit-gyeonggi')">✕</button>
+    <div id="form-consult-inherit-gyeonggi">
+      <p class="modal-title">개별 상담 신청</p>
+      <p class="modal-subtitle">사전 상속·증여 플랜 · 경기 방문 상담</p>
+      <span class="modal-price-tag">상담료 143,000원 (경기)</span>
+      <form onsubmit="submitForm(event,'modal-consult-inherit-gyeonggi','success-consult-inherit-gyeonggi','개별상담 사전상속 경기 (143,000원)')">
+        <div class="form-grid2">
+          <div class="form-group"><label>성함 *</label><input type="text" placeholder="홍길동" required></div>
+          <div class="form-group"><label>연락처 *</label><input type="tel" placeholder="010-0000-0000" required></div>
+        </div>
+        <p class="section-divider">재산 현황 (대략적으로 기입해주세요 — 상담 준비용)</p>
+        <div class="form-group"><label>현금 및 금융자산 (대략)</label><input type="text" placeholder="예: 5천만원 ~ 1억"></div>
+        <div class="form-group"><label>부동산 등 재산 현황 (대략)</label><input type="text" placeholder="예: 아파트 2채, 상가 1채 / 시가 약 15억"></div>
+        <div class="form-group"><label>사전 증여 재산 (기존에 증여한 재산이 있다면)</label><input type="text" placeholder="예: 자녀에게 현금 3천만원 증여, 없음 등"></div>
+        <div class="form-group"><label>궁금하신 점 / 상담 주제 *</label><textarea placeholder="예: 자녀에게 사업체 넘기는 방법, 상속세 줄이는 방법, 증여 시기 등 고민되시는 내용을 자유롭게 적어주세요." rows="4" required></textarea></div>
+        <button type="submit" class="submit-btn">신청서 제출 → 계좌 확인</button>
+        <p class="form-note">제출 후 계좌 정보가 안내됩니다. 입금 후 일정을 조율해드립니다.</p>
+      </form>
+    </div>
+    <div class="success-screen" id="success-consult-inherit-gyeonggi">
+      <div class="check">✅</div>
+      <h2>상담 신청이 접수되었습니다!</h2>
+      <p>아래 계좌로 입금 후 문자로 입금자명을 보내주시면<br>상담 일정을 조율해 연락드립니다.</p>
+      <div class="account-box">
+        <p class="alabel">입금 계좌 안내</p>
+        <div class="account-row"><span class="account-key">은행</span><span class="account-val">우리은행</span></div>
+        <div class="account-row"><span class="account-key">계좌번호</span><span class="account-val">1005-004-832256 <button class="copy-btn" onclick="copyText('1005-004-832256')">복사</button></span></div>
+        <div class="account-row"><span class="account-key">예금주</span><span class="account-val">신봉근 (신봉근 세무회계)</span></div>
+        <div class="account-row"><span class="account-key">금액</span><span class="account-val" style="color:var(--gold-light);">143,000원</span></div>
+      </div>
+      <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:8px;">입금 후 010-3343-8364로 입금자명을 문자로 보내주시면<br>상담 일정 확정 후 안내드립니다.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>신봉근 세무회계 &nbsp;|&nbsp; 서울특별시 서초구 서초동 1348, 청헌빌딩 303호<br>010-3343-8364 &nbsp;|&nbsp; taxshin77@naver.com<br><br>© 2026 신봉근 세무회계. All rights reserved.</p>
+</footer>
+
+<script>
+function openModal(type){
+  document.getElementById('modal-'+type).classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('active');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.modal-overlay').forEach(function(el){
+  el.addEventListener('click',function(e){if(e.target===el)closeModal(el.id);});
+});
+function submitForm(e,modalId,successId,label){
+  e.preventDefault();
+  document.getElementById('form-'+successId.replace('success-','')).style.display='none';
+  var s=document.getElementById(successId);
+  s.style.display='block';
+}
+function copyText(text){
+  navigator.clipboard.writeText(text).then(function(){
+    alert('계좌번호가 복사되었습니다.');
+  });
+}
+</script>
+</body>
+</html>
